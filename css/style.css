@@ -1,0 +1,1248 @@
+/* The beginning of  any project */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cairo:wght@200..1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+:root {
+    --main-color:#9b8384c2
+     ;  
+}
+* {
+    padding: 0;
+    margin: 0;
+   /* width من ال  padding لاتسمح لل عنصر ان يحسب ال */
+    box-sizing: border-box;
+}
+/*الانتقال بين الاقسام عن طريق الفارة  */
+html {
+    scroll-behavior:smooth ;
+}
+
+body {
+    font-family:cairo ;
+    direction: rtl;
+    height: 4500px;
+}
+
+ul {
+    list-style: none;
+}
+
+ /* كونتينر ليكون كل عناصر المشروع داخلو */
+.container {
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+ /* Small */
+@media (min-width: 768px) { 
+    .container {
+        width: 100%;
+    }
+ }
+  /* Medium */
+@media (min-width: 768px) and (max-width: 991px) { 
+    .container {
+        width: 750px;
+    }
+ }
+  /* Large */
+@media (min-width: 992px) and (max-width: 1199px) { 
+    .container {
+        width: 970px;
+    }
+ }
+
+ /* X-Large */
+@media (min-width: 1200px) { 
+     .container {
+        width: 1170px;
+     }
+    } 
+/* The end of any project */
+
+/* Start header style */
+header {
+    overflow: hidden;
+    width: 100%;
+    background-color:white;
+    height: 60px;
+    border: 0.5px solid rgba(0, 0, 0, 0.278) ;
+    position: sticky;
+/* ليضل القسم الاول ثابت قد ما تحركت */
+    top: 0;
+    z-index: 100000;
+}
+header .container {
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+header .container img {
+    width: 50px;
+}
+
+header .container nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    header .container nav {
+        justify-content: end;
+    }
+}
+header .container nav ul {
+    display: flex;
+}
+
+/* لتختفي القائمة عند المقاسات يلي للموبايل  */
+@media (max-width: 768px) {
+    header .container nav ul {
+        display: none;
+    }
+}
+.nav-tog:hover {
+    color: var(--main-color);
+}
+
+.mobile-nav1 {
+      display: flex !important;
+     flex-direction: column;
+     position: absolute;
+     left: 0;
+     top: 100%;
+     width: 100%;
+     background-color: #f3ece3b5;
+     transform: 0.3s;
+}
+
+@media (min-width: 768px) {
+    .nav-tog {
+        display: none;
+    }
+
+}
+header .container nav ul li a {
+    display: block;
+    text-decoration: none;
+    padding: 20px 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: black;
+    transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+    header .container nav ul li a {
+    border-bottom: 1px solid black;
+    }
+}
+header .container nav ul li a.active,
+header .container nav ul li a:hover {
+    color: white;
+    background-color:var(--main-color) ;
+}
+
+header .container .social {
+    display: flex;
+    justify-content:space-between ;
+}
+/* لتختفي الأيقونات عند المقاسات يلي للموبايل  */
+@media (max-width: 768px) {
+header .container .social {
+         display: none;
+    }
+}
+header .container .social i {
+    margin: 5px;
+    font-size:17px ;
+    display: flex;
+     width: 35px;
+     height: 35px;
+     background-color: var(--main-color);
+     justify-content: center;
+     align-items: center;
+     color: white;
+     border-radius: 50%;
+     transition: 0.3s;
+     cursor: pointer;
+ }
+
+ .container .social i:hover {
+    background-color: #F3ECE3;
+    scale: 1.1;
+ }
+ /* End header style */
+
+/* start hero style */
+.hero {
+    background-image: url('../images/background.jpg');
+}
+
+@media (max-width: 768px) {
+    .hero{
+}
+}
+.hero .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* لحتى يصير الصورة فوق النص بالشاشات الصغيرة*/
+@media (max-width: 768px) {
+    .hero .container{
+        flex-direction: column-reverse;
+    }
+}
+
+.hero .container .hero-img img {
+    width: 500px;
+}
+
+@media (max-width: 768px) {
+    .hero .container .hero-img img {
+         width: 350px; 
+    }
+}
+
+.hero .container .hero-title {
+    color: var(--main-color);
+    font-size: 45px;
+    font-family: almarai;
+    font-weight: 800;
+}
+
+.hero .container .hero-info h2 {
+    color: black;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.hero .container .hero-info p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    width: 90%;
+}
+
+/* عدلت على حجم الصورة وال كتابة */
+@media (max-width: 768px) {
+    .hero .container .hero-title {
+        font-size: 45px;
+        margin-bottom: 20px;
+    }
+
+    .hero .container .hero-info h2 {
+        font-size: 25px;
+        text-align: center;
+    }
+
+    .hero .container .hero-info p {
+        width: 100%;
+        font-size: 16px;
+        line-height: 1.5;
+        text-align: center;
+    }
+}
+
+.hero .container .social {
+    display: flex;
+}
+
+.hero .container .social  i {
+     margin: 5px;
+    font-size:17px ;
+    display: flex;
+     width: 35px;
+     height: 35px;
+     background-color: var(--main-color);
+     justify-content: center;
+     align-items: center;
+     color: white;
+     border-radius: 50%;
+     transition: 0.3s;
+     cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .hero .container .social  {
+        justify-content: center;
+    }
+}
+
+.hero .container .hero-info .call {
+    display: flex;
+    justify-content:start ;
+    margin-top: 15px;
+}
+
+.hero .container .hero-info .call botton {
+    background-color: var(--main-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    margin: 5px;
+    margin-top: 5px;
+    transition: 0.3;
+}
+ 
+.hero .container .hero-info .call botton:hover{
+    cursor: pointer;
+    background-color: #F3ECE3;
+    scale: 1.1;
+}
+/* End header style */
+
+ /* Start services Style */
+ .services {
+    background-color: #F3ECE3;
+    padding: 50px;
+ }  
+
+ .section-title {
+    text-align: center;
+    font-size: 40px;
+    color: var(--main-color);
+    margin-bottom: 20PX;
+    font-size: almarai;
+}
+
+.section-desc {
+    text-align: center;
+    font-size: 20px;
+    color: black;
+    margin-bottom: 30PX;
+}
+.all-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fill , minmax(250px , 1fr));
+    gap: 15px;
+}
+.all-services .service {
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 10px #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+ 
+.all-services .service::before {
+     content: "";
+     position: absolute;
+     top: 0;
+     left: 0;
+     height: 0;
+     width: 2px;
+     background-color: var(--main-color);
+     transition: 0.5s;
+}
+
+.all-services .service::after {
+     content: "";
+     position: absolute;
+     bottom: 0;
+    right: 0;
+     height: 0;
+     width: 2px;
+     background-color: var(--main-color);
+      transition: 0.5s;
+}
+
+.all-services .service:hover::before{
+     height: 100%;
+}
+
+.all-services .service:hover::after{
+    height: 100%;
+}
+.all-services .service:hover {
+     transform: translatey(-10px);
+} 
+
+.all-services .service img {
+    width: 70px;
+    margin-bottom: 15px;
+    
+} 
+
+.all-services .service h3 {
+     margin-bottom: 15px;
+     color: var(--main-color);
+}
+
+.all-services .service p { 
+    line-height: 1.5;
+}
+ /* End services Style */
+
+/* Start About Us style*/
+.about-us {
+    padding: 50px 0;
+}
+
+.about-us .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.about-info,
+.about-img{
+    width: 50%;
+}
+
+
+.about-us h2 {
+    font-size: 30px;
+    color: var(--main-color);
+    margin-bottom: 20px;
+}
+
+.about-us p {
+    font-size: 17px;
+    line-height: 1.7;
+    width: 90%;
+    margin-bottom: 20px;
+}
+
+
+.about-us .about-call {
+    background-color: var(--main-color);
+    color: white;
+    border: none; padding: 10px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .about-us .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-info,
+    .about-img {
+       width: 100%;
+    }
+    .about-us p {
+        width: 100%;
+    }
+    .about-us .about-call {
+        margin-bottom: 25px;
+    }
+}
+
+.about-us .about-call::before {
+    position: absolute;
+    content: "";
+    width: 0;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color:  rgba(0, 0, 0, 0.634);
+    transition: 0.5s;
+    z-index: -1;
+}
+
+.about-us .about-call:hover::before {
+    width: 50%;
+
+}
+
+.about-us .about-call::after {
+      position: absolute;
+    content: "";
+    width: 0;
+    height: 100%;
+    top: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.634);
+    transition: 0.5s;
+     z-index: -1;
+}
+
+.about-us .about-call:hover::after {
+    width: 50%;
+
+}
+.about-us .about-img {
+    background-color: var(--main-color);
+}
+
+.about-us .about-img img {
+    transform: translate(-10px , -10px);
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .about-us .about-img img {
+         transform: translate(0 , 0);
+         border: 4px solid var(--main-color) ;
+    }
+}
+/* End About Us style */
+
+/* Start Statistcs style */
+.Statistcs {
+    padding: 70px 0;
+    background-color: var(--main-color);
+    background-image: url(../images/sty-background.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.Statistcs .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.399);
+}
+
+.Statistcs .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill ,minmax(250PX , 1fr));
+    gap: 20px;
+}
+
+.Statistcs .container .stat {
+    background-color: #f3ece38a;
+    text-align: center;
+    padding: 20px 0;
+    border: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 1;
+}
+
+.Statistcs .container .stat:hover {
+    scale: 1.05;
+    background-color: #F3ECE3;
+}
+
+.Statistcs .container .stat h3 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.Statistcs .container .stat p {
+      font-size: 20px;
+      font-weight: 800;
+}
+/* End Statistcs style */
+
+/* Start Courses Style */
+.courses {
+    padding: 70px 0;
+    background-color: #F3ECE3;
+}
+
+.courses  .all-courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fill , minmax(250px , 1fr));
+    gap: 15px;
+}
+
+.courses  .all-courses .course {
+    background-color: white;
+    padding-bottom: 20px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 5px;
+    transform: 0.3s;
+    position: relative;
+    box-shadow: 0 0 10px var(--main-color);
+ /* ليعمل الزوايا كارف */
+    overflow: hidden;
+} 
+
+.courses  .all-courses .course:hover {
+    transform: scale(1.03);
+}
+
+.courses .all-courses .course img {
+    width: 100%;
+}
+
+.courses .all-courses .course .course-title {
+    color: var(--main-color);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+.courses .all-courses .course p {
+    color: rgba(0, 0, 0, 0.63);
+    line-height: 1.7;
+    margin-bottom: 15;
+    padding-left: 15px;
+    padding-right: 15px;
+    font-size: 14px;
+}
+.course-price {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1PX;
+    margin-bottom: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.course-price div :last-child {
+    color: rgba(255, 0, 0, 0.934); 
+    font-weight: 700;
+    text-decoration: line-through;
+}
+
+.course-price :last-child {
+    font-size: 20px;
+    font-weight: 700;
+}
+hr {
+    width: 80%;
+    transform: translateX(-10%);
+    margin-bottom: 15px;
+    border: none;
+    height: 1px;
+    background-color:#F3ECE3 ;
+}
+
+.course-details {
+    background-color: var(--main-color);
+    border: none;
+    color: white;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-top: 10px;
+    width: 90%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.course-details:hover {
+    background-color: #9b838469;
+}
+
+.category {
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    background-color: var(--main-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.course-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 15px;
+
+}
+
+.course-info  i {
+    margin-left: 10px;
+}
+
+.reviews i {
+    color: rgba(255, 217, 0, 0.629);
+}
+/* End Courses Style */
+
+/* Start PortFolio Style */
+.portfolio {
+    padding: 30px 0;
+}
+
+.portfolio .portfolio-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill , minmax(250px , 1fr)); 
+    gap: 10px;
+}
+.box {
+    text-align: center;
+    border: 1px solid var(--main-color);
+    position: relative;
+    /* كلشي برا الأب حذفو */
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.box img {
+    max-width: 100%;
+}
+
+.portfolio-container .box .info {
+    background-color: #f3ece3ae;
+    padding: 15px 0;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    transition: 0.5s;
+}
+
+.portfolio-container .box:hover .info {
+    left: 0;
+}
+
+.portfolio-container .box .info h3 {
+    font-size: 30px;
+    color: #9b8384;
+    margin-bottom: 10px;
+}
+
+.portfolio-container .box .info p {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.portfolio-container .box .info button {
+    background-color: #F3ECE3;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    margin-right: 70px;
+    height: 40px;
+    width: 50%;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.portfolio-container .box .info button:hover {
+    scale: 1.1;
+}
+
+.portfolio .box img {
+    width: 100%;
+    height: 100%;
+}
+/* End PortFolio  Style */
+
+/* Start Team style */
+.our-team {
+    background-color: #F3ECE3;
+    padding: 70px 0;
+}
+
+.our-team .team-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill , minmax(250px , 1fr));
+    gap: 15px;
+}
+
+.team-box {
+    background-color: white;
+    border-radius: 10px;
+/* يعني كلشي موجود برا هذا الصندوق أخفيه*/
+    overflow: hidden;
+    transition: 0.3s;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--main-color);
+}
+
+.team-box:hover {
+    transform: translateY(-10px);
+}
+/* بتصير الصور ابيض و اسود بس حط المؤشر  */
+.team-box:hover img {
+    filter: grayscale(100%);
+}
+.img-social  {
+    display: flex;
+/* المسافة البيضة بتصير بين العنصر و الصورة */
+    justify-content: space-between;
+}
+
+.img-social .social {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: 5px;
+    
+}
+/* حتى يبعدو عن بعضن  */
+.img-social .social  i {
+    margin: 7px;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    background-color: var(--main-color);
+    color: white;
+    border-radius: 50%;
+/* لتصير الأيقونة بنص */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.img-social img {
+    width: 80%;
+/* (الصورة بتصير شوي منحنية (كيرف*/
+    border-radius: 0 0 15px;
+}
+
+.team-info {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+}
+
+.team-info h3 {
+    color: var(--main-color);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.team-info p {
+    font-size: 16px;
+}
+/* End Team style */
+
+ /* Start Skills Section */
+.our-skills {
+    padding: 70px 0;
+/* لحط الخلفية صورة */
+    background-image: url(../images/background2.jpg) ;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+} 
+
+.our-skills .container {
+    display: flex;
+    justify-content: space-between;
+/* ليصير الكتلة بنص الصورة  */
+    align-items: center;
+
+}
+
+.skills-info,
+.skill-img {
+    width: 45%;
+}
+
+ @media (max-width: 768px) {
+    .our-skills .container {
+/* لاصير صورة قبل الكتلة reverse لتصير بشكل عامودي وال */
+        flex-direction: column-reverse;
+    }
+/* ليصير ياخد بالموبايلات عرض الشاشة كلها */
+    .skills-info,
+    .skill-img {
+        width: 100%;
+}
+ }
+
+.skill-img img {
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.skill-img img:hover {
+    filter: grayscale(100%);
+}
+
+.count {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.count :last-child{
+    color: #786364;
+    border: 2px solid #F3ECE3;
+    padding: 2px 3px;
+    border-radius: 2px;
+}
+
+.progress .prog {
+    width: 100%;
+    height: 30px;
+    background-color: #F3ECE3;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress .prog  span {
+    position: absolute;
+    height: 100%;
+    background-color: #9b8384a0;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.progress .prog  span:hover {
+    width: 100% !important;
+}
+ /* End Skills Section */
+
+  /* Start pricing Section */
+.pricing-section {
+    padding: 70px 0;
+    background-color: #F3ECE3;
+}
+
+.pricing-section .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill , minmax(250px , 1fr));
+    gap: 15px;
+}
+
+.plan {
+    background-color: white;
+    text-align: center;
+    padding-top: 25px;
+    position: relative;
+    box-shadow: 0 0 10px var(--main-color);
+    /* لأخفي كلشي طالع برا الأب */
+    overflow: hidden;
+    z-index: 1;
+}
+
+.plan:hover {
+    scale: 1.05;
+}
+/* لحتى يظهر العنصر على الاولى و الرابعة  */
+.plan:nth-child(1):before,
+.plan:nth-child(4):before{
+    content: "حسم خاص";
+    color: #F3ECE3;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    width: 200px;
+    height: 40px;
+    background-color:var(--main-color) ;
+    top: 15px;
+    left: -50px; 
+/* ليدور 45 درجة */
+    transform: rotate(-45deg);
+    z-index: -1;
+}
+
+.plan .plan-title {
+    font-size: 23px;
+    color: var(--main-color);
+    margin-top: 25px;
+}
+
+.plan .price p:first-child {
+    color: #d9cfc8;
+    font-size: 35px;
+    font-weight: bold;
+}
+ .plan .price p:last-child {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.plan ul {
+    text-align: right;
+    padding: 15px;
+}
+
+.plan ul li {
+    padding: 15px;
+    padding-right: 20px;
+    padding-right: 20px;
+    border-top: 1.4px solid #F3ECE3;
+    transition: 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+.plan ul li::before {
+    position: absolute;
+    content: "\f04a";
+    font-family: "font awesome 5 Free";
+    font-weight: 900;
+    color: var(--main-color);
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+
+}
+
+.plan ul li:hover {
+    background-color: #F3ECE3;
+    position: relative;
+}
+
+
+.plan-btn {
+    background-color: var(--main-color);
+    width: 80%;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 5px;
+    margin-bottom: 15px ;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.plan-btn:hover {
+    scale: 1.05;
+    background-color: #F3ECE3;
+}
+  /* End pricing Section  */
+
+  /* Start Testimoials Section  */
+.testimoials {
+    padding: 70px 0;
+}
+
+.testimoials .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill , minmax(350px , 1fr));
+    gap: 20px;
+}
+
+.testimoials .container .testimonial {
+    background-color: #F3ECE3;
+    position: relative;
+    padding: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s; 
+}
+
+.testimoials .container .testimonial:hover {
+    transform: translateY(-5px);
+}
+
+.testimoials .container .testimonial img {
+/* لتصير الصورة طايرة */
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    left: 4px;
+    top: -20px;
+    border: 7px solid white;
+}
+
+.testimoials .container .testimonial::before {
+    position: absolute;
+    content: "";
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    height: 0;
+    background-color: var(--main-color);
+    transition: 0.3s;
+
+}
+
+.testimoials .container .testimonial::after {
+    position: absolute;
+    content: "";
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--main-color);
+    transition: 0.3s;    
+}
+.testimoials .container .testimonial:hover::before {
+    height: 50%;
+}
+
+.testimoials .container .testimonial:hover::after {
+    width: 50%;
+}
+
+.testimoials .container .testimonial h3 {
+    color: var(--main-color);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.testimoials .container .testimonial .title-testimonial {
+    margin-bottom: 15px;
+}
+
+.testimoials .container .testimonial .stars .fill {
+    color: rgba(198, 198, 11, 0.808);
+}
+
+.testimonial .review {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+  /* End Testimoials Section  */
+
+  /* Start Footer Section  */
+footer {
+    padding-top: 60px;
+    padding-bottom: 40px;
+    min-height: 300px;
+    background-color: var(--main-color);
+    background-image: url('../images/1.p');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-top: 7px solid #F3ECE3;
+}
+
+footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill , minmax(250px , 1fr));
+    gap: 18px;
+}
+
+footer .container .section h2 {
+    color: #F3ECE3;
+}
+
+@media (max-width: 768px) {
+    footer .container .section {
+        padding-right: 20px;
+        margin-bottom: 20px;
+    }
+}
+footer .container .section p {
+    color: #f3ece3;
+    margin-top: 15px;
+    line-height: 1.8;
+    font-weight: 60px;
+}
+
+footer .container .section a {
+    color: #F3ECE3;
+    text-decoration: none;
+    display: block;
+    margin-top: 15px;
+    transition: 0.3s;
+    position: relative;
+}
+
+footer .container .section a::before {
+    content: "\f0d9";
+    position: absolute;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    color: #786364;
+    top: 0;
+    font-size: 20px;
+    right: -15px;
+    transform: translateY(-50%);
+}
+
+footer .container .section a:hover {
+    color: #786364;
+    padding-right: 5px;
+    font-weight: bold;
+    
+}
+
+.letter form {
+    display: flex;
+    flex-direction: column;
+    margin: 15px;
+}
+
+.letter form input[type ="text"],
+.letter form input[type ="email"] {
+    height: 40px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+/* لغير لون المؤشر */
+    caret-color: var(--main-color);
+}
+
+.letter form input[type ="text"]:focus,
+.letter form input[type ="email"]:focus {
+    outline: none;
+} 
+
+.letter form input[type ="submit"] {
+    background-color: #F3ECE3;
+    color: var(--main-color);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.letter form input[type ="submit"]:hover {
+    border: 3px solid #786364;
+    scale: 1.05;
+
+}
+.hr-footer {
+    width: 70%;
+    margin-top: 35px;
+    transform: translateX(-15%);
+}
+
+.copyright {
+    color: #F3ECE3;
+    text-align: center;
+}
+
+.btn-watsapp {
+/* ليضل الزر ثابت قد ماطلعت ونزلت بالصفحة بضل ثابت */
+    position: fixed;
+    text-decoration: none;
+    bottom: 30px;
+    left: 30px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    box-shadow: 0 0 3px #eee;
+}
+
+.btn-watsapp:hover {
+    scale: 1.1;
+}
+
+.btn-watsapp i {
+    font-size: 35px;
+}
+
+ /* End Footer Section  */
